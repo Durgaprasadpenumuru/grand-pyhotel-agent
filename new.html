@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand PyHotel | Luxury & AI</title>
+    <style>
+        /* --- 1. GLOBAL RESET & TYPOGRAPHY --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f8f9fa; color: #333; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+        /* --- 2. LUXURY NAVIGATION BAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(20, 20, 20, 0.95); /* Dark, semi-transparent */
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #d4af37; /* Gold */
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        /* Hover Effect: Gold Underline */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #d4af37;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: #d4af37; }
+        .nav-links a:hover::after { width: 100%; }
+
+        .btn-reserve {
+            padding: 10px 25px;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        .btn-reserve:hover {
+            background-color: #d4af37;
+            color: #000;
+        }
+
+        /* --- 3. HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px; /* Offset for fixed nav */
+        }
+
+        .hero h1 { font-size: 4.5rem; margin-bottom: 20px; font-weight: 300; letter-spacing: 5px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 40px; letter-spacing: 3px; color: #ddd; }
+
+        .hero-btn {
+            background-color: #d4af37;
+            color: black;
+            padding: 15px 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        .hero-btn:hover { background-color: #f1c40f; transform: translateY(-3px); }
+
+        /* --- 4. CHAT INTERFACE --- */
+        .chat-container { position: fixed; bottom: 30px; right: 30px; z-index: 2000; }
+
+        .chat-button {
+            width: 65px; height: 65px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .chat-button:hover { transform: scale(1.1); box-shadow: 0 6px 25px rgba(212, 175, 55, 0.6); }
+
+        /* Red Notification Badge */
+        .notification-badge {
+            position: absolute; top: -5px; right: -5px;
+            background-color: #ff4757; color: white;
+            border-radius: 50%; width: 24px; height: 24px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: bold;
+            border: 2px solid white;
+            animation: bounce 2s infinite;
+        }
+
+        /* The Chat Window */
+        .chat-window {
+            width: 380px; height: 550px;
+            background: white;
+            position: absolute; bottom: 80px; right: 0;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .chat-header {
+            background: #222; color: #d4af37;
+            padding: 15px 20px;
+            font-weight: 600;
+            display: flex; justify-content: space-between; align-items: center;
+            letter-spacing: 1px;
+        }
+
+        .chat-body { flex: 1; background: #fff; }
+        iframe { width: 100%; height: 100%; border: none; }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-5px);}
+            60% {transform: translateY(-3px);}
+        }
+        /* --- FOOTER STYLES --- */
+footer {
+    background-color: #111; /* Deep Black */
+    color: #888; /* Soft Gray text */
+    text-align: center;
+    padding: 25px 0;
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+    border-top: 1px solid #333;
+}
+
+.designer-name {
+    color: #d4af37; /* The Signature Gold */
+    font-weight: 600;
+    margin-left: 5px;
+    text-transform: uppercase;
+}
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Grand PyHotel</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Suites</a>
+            <a href="#">Dining</a>
+            <a href="#">Amenities</a>
+            <a href="#">Contact</a>
+        </div>
+        <a href="#" class="btn-reserve" onclick="toggleChat()">Book Now</a>
+    </nav>
+
+    <section class="hero">
+        <h1>ELEGANCE REDEFINED</h1>
+        <p>EXPERIENCE THE FUTURE OF HOSPITALITY</p>
+        <button class="hero-btn" onclick="toggleChat()">ASK WINSTON</button>
+    </section>
+
+    <div class="chat-container">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <span>Concierge Winston</span>
+                <span style="cursor:pointer; color: #fff;" onclick="toggleChat()">✕</span>
+            </div>
+            <div class="chat-body">
+                <iframe src="http://localhost:8501/?embed=true"></iframe>
+            </div>
+        </div>
+
+        <div class="chat-button" onclick="toggleChat()">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C10.3431 2 9 3.34315 9 5V6H8C6.34315 6 5 7.34315 5 9V17C5 18.6569 6.34315 20 8 20H16C17.6569 20 19 18.6569 19 17V9C19 7.34315 17.6569 6 16 6H15V5C15 3.34315 13.6569 2 12 2Z" fill="white"/>
+                <rect x="8" y="11" width="2" height="2" rx="1" fill="#d4af37"/>
+                <rect x="14" y="11" width="2" height="2" rx="1" fill="#d4af37"/>
+                <path d="M10 16C10 16 11 17 12 17C13 17 14 16 14 16" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="notification-badge" id="msgBadge">1</span>
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const window = document.getElementById('chatWindow');
+            const badge = document.getElementById('msgBadge');
+
+            if (window.style.display === 'flex') {
+                window.style.display = 'none';
+            } else {
+                window.style.display = 'flex';
+                if(badge) badge.style.display = 'none'; // Hide badge on click
+            }
+        }
+    </script>
+<footer>
+        <p>&copy; 2026 Grand PyHotel. Designed by <span class="designer-name">Penumuru Durga Prasad</span></p>
+    </footer>
+</body>
+</html>
